@@ -33,6 +33,7 @@
 #include "CustomPathsSM.hpp"
 #include "FeatureSettingsMenu.hpp"
 #include "HardDriveSM.hpp"
+#include "NasSettingsMenu.hpp"
 #include "BannerSettingsMenu.hpp"
 #include "UpdateSM.hpp"
 #include "SoundOperations/MusicPlayer.h"
@@ -75,6 +76,7 @@ void GlobalSettings::SetupMainButtons()
 	SetMainButton(pos++, tr( "GUI Settings" ), MainButtonImgData, MainButtonImgOverData);
 	SetMainButton(pos++, tr( "Loader Settings" ), MainButtonImgData, MainButtonImgOverData);
 	SetMainButton(pos++, tr( "Hard Drive Settings" ), MainButtonImgData, MainButtonImgOverData);
+	SetMainButton(pos++, tr( "NAS Settings" ), MainButtonImgData, MainButtonImgOverData);
 	SetMainButton(pos++, tr( "Miscellaneous Settings" ), MainButtonImgData, MainButtonImgOverData);
 	SetMainButton(pos++, tr( "Banner Settings" ), MainButtonImgData, MainButtonImgOverData);
 	SetMainButton(pos++, tr( "Sound Settings" ), MainButtonImgData, MainButtonImgOverData);
@@ -133,6 +135,20 @@ void GlobalSettings::CreateSettingsMenu(int menuNr)
 		HideMenu();
 		ResumeGui();
 		CurrentMenu = new HardDriveSM();
+		Append(CurrentMenu);
+	}
+	//! NAS Settings
+	else if(menuNr == Idx++)
+	{
+		if(!Settings.godmode && (Settings.ParentalBlocks & BLOCK_HARD_DRIVE_SETTINGS))
+		{
+			WindowPrompt(tr( "Permission denied." ), tr( "Console must be unlocked for this option." ), tr( "OK" ));
+			return;
+		}
+
+		HideMenu();
+		ResumeGui();
+		CurrentMenu = new NasSettingsMenu();
 		Append(CurrentMenu);
 	}
 	//! Miscellaneous Settings

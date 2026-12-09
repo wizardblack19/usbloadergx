@@ -430,6 +430,9 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
+msgid "Click"
+msgstr ""
+
 msgid "Click to download covers"
 msgstr ""
 
@@ -453,6 +456,18 @@ msgid "Coded by: %s"
 msgstr ""
 
 msgid "Coding:"
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
+msgid "Connected to NAS host."
+msgstr ""
+
+msgid "Connecting to NAS..."
+msgstr ""
+
+msgid "Connection to NAS timed out."
 msgstr ""
 
 msgid "Console"
@@ -488,6 +503,9 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
+msgid "Copy from NAS will be available in a later update."
+msgstr ""
+
 msgid "Copying Canceled"
 msgstr ""
 
@@ -501,6 +519,9 @@ msgid "Correct Password"
 msgstr ""
 
 msgid "Could Not Open Disc"
+msgstr ""
+
+msgid "Could not connect to NAS host."
 msgstr ""
 
 msgid "Could not create GCT file"
@@ -525,6 +546,15 @@ msgstr ""
 msgid "Could not initialize network. Timed out!"
 msgstr ""
 
+msgid "Could not list NAS directory."
+msgstr ""
+
+msgid "Could not list NAS games."
+msgstr ""
+
+msgid "Could not open SMB session. Check host, share and credentials."
+msgstr ""
+
 msgid "Could not open disc"
 msgstr ""
 
@@ -532,6 +562,9 @@ msgid "Could not open the WiiTDB.xml file."
 msgstr ""
 
 msgid "Could not open wiitdb.xml."
+msgstr ""
+
+msgid "Could not resolve NAS host."
 msgstr ""
 
 msgid "Could not save."
@@ -880,6 +913,12 @@ msgstr ""
 msgid "Emulated NAND"
 msgstr ""
 
+msgid "Enable NAS before testing the connection."
+msgstr ""
+
+msgid "Enable NAS in Global Settings > NAS Settings first."
+msgstr ""
+
 msgid "Enable SD Card Mode?"
 msgstr ""
 
@@ -1056,6 +1095,9 @@ msgid "Format"
 msgstr ""
 
 msgid "Formatting, please wait..."
+msgstr ""
+
+msgid "Found"
 msgstr ""
 
 msgid "Found missing images"
@@ -1517,6 +1559,39 @@ msgstr ""
 msgid "NAND emulation only works on FAT/FAT32 partitions!"
 msgstr ""
 
+msgid "NAS Directory"
+msgstr ""
+
+msgid "NAS Enabled"
+msgstr ""
+
+msgid "NAS Games"
+msgstr ""
+
+msgid "NAS Host"
+msgstr ""
+
+msgid "NAS Password"
+msgstr ""
+
+msgid "NAS Port"
+msgstr ""
+
+msgid "NAS Protocol"
+msgstr ""
+
+msgid "NAS Settings"
+msgstr ""
+
+msgid "NAS Share"
+msgstr ""
+
+msgid "NAS Username"
+msgstr ""
+
+msgid "NAS is disabled."
+msgstr ""
+
 msgid "NMM Mode"
 msgstr ""
 
@@ -1596,6 +1671,9 @@ msgid "No favorites selected."
 msgstr ""
 
 msgid "No files missing!"
+msgstr ""
+
+msgid "No games found in the NAS directory."
 msgstr ""
 
 msgid "No games found on the disc"
@@ -1781,7 +1859,19 @@ msgstr ""
 msgid "Playing Music:"
 msgstr ""
 
+msgid "Please configure NAS host and share first."
+msgstr ""
+
+msgid "Please enter a NAS host."
+msgstr ""
+
+msgid "Please enter a NAS share."
+msgstr ""
+
 msgid "Please enter a valid address e.g. wiimmfi.de"
+msgstr ""
+
+msgid "Please enter a valid port (1-65535)."
 msgstr ""
 
 msgid "Please wait"
@@ -1895,6 +1985,9 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
+msgid "Root"
+msgstr ""
+
 msgid "Rotating Disc"
 msgstr ""
 
@@ -1926,6 +2019,9 @@ msgid "SD Path"
 msgstr ""
 
 msgid "SFX Volume"
+msgstr ""
+
+msgid "SMB"
 msgstr ""
 
 msgid "Save"
@@ -2109,6 +2205,9 @@ msgid "TChinese"
 msgstr ""
 
 msgid "TXT Cheat Codes Path"
+msgstr ""
+
+msgid "Test Connection"
 msgstr ""
 
 msgid "The Force Widescreen setting requires DIOS MIOS v2.1 or more. This setting will be ignored."

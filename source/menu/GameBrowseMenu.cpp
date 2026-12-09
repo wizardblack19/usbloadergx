@@ -15,6 +15,7 @@
 #include "prompts/BannerWindow.hpp"
 #include "prompts/CategorySwitchPrompt.hpp"
 #include "prompts/CheckboxPrompt.hpp"
+#include "prompts/NasGameBrowser.hpp"
 #include "themes/CTheme.h"
 #include "language/gettext.h"
 #include "usbloader/diskspace.h"
@@ -113,6 +114,7 @@ GameBrowseMenu::GameBrowseMenu()
 
 	homebrewImgData = Resources::GetImageData("browser.png");
 	homebrewImgDataOver = Resources::GetImageData("browser_over.png");
+	nasImgData = Resources::GetImageData("wifi_btn.png");
 
 	trigA = new GuiTrigger;
 	trigA->SetSimpleTrigger(-1, WPAD_BUTTON_A | WPAD_CLASSIC_BUTTON_A, PAD_BUTTON_A);
@@ -378,6 +380,15 @@ GameBrowseMenu::GameBrowseMenu()
 	homebrewBtn = new GuiButton(homebrewImg, homebrewImgOver, ALIGN_LEFT, ALIGN_TOP, thInt("410 - HBC btn pos x"), thInt("405 - HBC btn pos y"),
 								trigA, btnSoundOver, btnSoundClick2, 1, homebrewBtnTT, 15, -30, 0, 3);
 
+	nasBtnTT = new GuiTooltip(tr("NAS Games"));
+	if (Settings.wsprompt)
+		nasBtnTT->SetWidescreen(Settings.widescreen);
+	nasBtnTT->SetAlpha(thInt("255 - tooltip alpha"));
+	nasImg = new GuiImage(nasImgData);
+	nasImg->SetWidescreen(Settings.widescreen);
+	nasBtn = new GuiButton(nasImg, nasImg, ALIGN_LEFT, ALIGN_TOP, thInt("455 - NAS btn pos x"), thInt("405 - NAS btn pos y"),
+						   trigA, btnSoundOver, btnSoundClick2, 1, nasBtnTT, 15, -30, 0, 3);
+
 	if (Settings.CoverAction == COVER_ACTION_DOWNLOAD)
 		listCoverBtnTT = new GuiTooltip(tr("Click to download covers"));
 	else
@@ -497,6 +508,7 @@ GameBrowseMenu::~GameBrowseMenu()
 	delete imgLoaderMode;
 	delete homebrewImgData;
 	delete homebrewImgDataOver;
+	delete nasImgData;
 	delete gameCover;
 
 	delete trigA;
@@ -547,6 +559,7 @@ GameBrowseMenu::~GameBrowseMenu()
 	delete loaderModeBtnImgOver;
 	delete homebrewImg;
 	delete homebrewImgOver;
+	delete nasImg;
 	delete gameCoverImg;
 
 	delete GameIDTxt;
@@ -577,6 +590,7 @@ GameBrowseMenu::~GameBrowseMenu()
 	delete categBtn;
 	delete loaderModeBtn;
 	delete homebrewBtn;
+	delete nasBtn;
 	delete listCoverBtn;
 	delete DownloadBtn;
 
@@ -598,6 +612,7 @@ GameBrowseMenu::~GameBrowseMenu()
 	delete categBtnTT;
 	delete loaderModeBtnTT;
 	delete homebrewBtnTT;
+	delete nasBtnTT;
 	delete listCoverBtnTT;
 
 	delete gameBrowser;
@@ -853,10 +868,16 @@ void GameBrowseMenu::ReloadBrowser(bool firstRun)
 		{
 			homebrewBtn->SetPosition(Settings.widescreen ? thInt("349 - list layout hbc btn pos x widescreen") : thInt("359 - list layout hbc btn pos x"),
 									 thInt("367 - list layout hbc btn pos y"));
+			nasBtn->SetPosition(Settings.widescreen ? thInt("318 - list layout NAS btn pos x widescreen") : thInt("325 - list layout NAS btn pos x"),
+								thInt("367 - list layout NAS btn pos y"));
 			installBtn->SetPosition(Settings.widescreen ? thInt("376 - list layout install btn pos x widescreen") : thInt("393 - list layout install btn pos x"),
 									thInt("367 - list layout install btn pos y"));
 			gameBrowser->SetPosition(Settings.widescreen ? thInt("202 - game list layout pos x widescreen") : thInt("200 - game list layout pos x"),
 									 thInt("49 - game list layout pos y"));
+		}
+		else
+		{
+			nasBtn->SetPosition(thInt("455 - NAS btn pos x"), thInt("405 - NAS btn pos y"));
 		}
 
 		//! Setup optional background image
@@ -923,6 +944,8 @@ void GameBrowseMenu::ReloadBrowser(bool firstRun)
 		{
 			homebrewBtn->SetPosition(Settings.widescreen ? thInt("349 - grid layout hbc btn pos x widescreen") : thInt("359 - grid layout hbc btn pos x"),
 									 thInt("367 - grid layout hbc btn pos y"));
+			nasBtn->SetPosition(Settings.widescreen ? thInt("318 - grid layout NAS btn pos x widescreen") : thInt("325 - grid layout NAS btn pos x"),
+								thInt("367 - grid layout NAS btn pos y"));
 			installBtn->SetPosition(Settings.widescreen ? thInt("376 - grid layout install btn pos x widescreen") : thInt("393 - grid layout install btn pos x"),
 									thInt("367 - grid layout install btn pos y"));
 		}
@@ -984,6 +1007,8 @@ void GameBrowseMenu::ReloadBrowser(bool firstRun)
 		{
 			homebrewBtn->SetPosition(Settings.widescreen ? thInt("349 - carousel layout hbc btn pos x widescreen") : thInt("359 - carousel layout hbc btn pos x"),
 									 thInt("367 - carousel layout hbc btn pos y"));
+			nasBtn->SetPosition(Settings.widescreen ? thInt("318 - carousel layout NAS btn pos x widescreen") : thInt("325 - carousel layout NAS btn pos x"),
+								thInt("367 - carousel layout NAS btn pos y"));
 			installBtn->SetPosition(Settings.widescreen ? thInt("376 - carousel layout install btn pos x widescreen") : thInt("393 - carousel layout install btn pos x"),
 									thInt("367 - carousel layout install btn pos y"));
 		}
@@ -1045,6 +1070,8 @@ void GameBrowseMenu::ReloadBrowser(bool firstRun)
 		{
 			homebrewBtn->SetPosition(Settings.widescreen ? thInt("349 - bannergrid layout hbc btn pos x widescreen") : thInt("359 - bannergrid layout hbc btn pos x"),
 									 thInt("367 - bannergrid layout hbc btn pos y"));
+			nasBtn->SetPosition(Settings.widescreen ? thInt("318 - bannergrid layout NAS btn pos x widescreen") : thInt("325 - bannergrid layout NAS btn pos x"),
+								thInt("367 - bannergrid layout NAS btn pos y"));
 			installBtn->SetPosition(Settings.widescreen ? thInt("376 - bannergrid layout install btn pos x widescreen") : thInt("393 - bannergrid layout install btn pos x"),
 									thInt("367 - bannergrid layout install btn pos y"));
 		}
@@ -1066,6 +1093,7 @@ void GameBrowseMenu::ReloadBrowser(bool firstRun)
 	Append(homeBtn);
 	Append(settingsBtn);
 	Append(homebrewBtn);
+	Append(nasBtn);
 	Append(installBtn);
 
 	if (Settings.godmode || !(Settings.ParentalBlocks & BLOCK_COVER_DOWNLOADS))
@@ -1555,6 +1583,20 @@ int GameBrowseMenu::MainLoop()
 		}
 		gprintf("\thomebrewBtn clicked\n");
 		return MENU_HOMEBREWBROWSE;
+	}
+
+	else if (nasBtn->GetState() == STATE_CLICKED)
+	{
+		gprintf("\tnasBtn clicked\n");
+		nasBtn->ResetState();
+		if (!Settings.godmode && (Settings.ParentalBlocks & BLOCK_HARD_DRIVE_SETTINGS))
+		{
+			WindowPrompt(tr("Permission denied."), tr("Console must be unlocked for this option."), tr("OK"));
+			return returnMenu;
+		}
+		SetState(STATE_DISABLED);
+		ShowNasGameBrowser();
+		SetState(STATE_DEFAULT);
 	}
 
 	else if (gameInfo->GetState() == STATE_CLICKED)

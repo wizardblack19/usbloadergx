@@ -442,4 +442,10 @@ enum
 	SCREEN_MAX
 };
 
+enum
+{
+	NAS_PROTO_SMB = 0,
+	NAS_PROTO_MAX
+};
+
 #endif
