@@ -430,6 +430,9 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
+msgid "Click"
+msgstr ""
+
 msgid "Click to download covers"
 msgstr ""
 
@@ -453,6 +456,15 @@ msgid "Coded by: %s"
 msgstr ""
 
 msgid "Coding:"
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
+msgid "Connected to NAS host."
+msgstr ""
+
+msgid "Connection to NAS timed out."
 msgstr ""
 
 msgid "Console"
@@ -503,6 +515,9 @@ msgstr ""
 msgid "Could Not Open Disc"
 msgstr ""
 
+msgid "Could not connect to NAS host."
+msgstr ""
+
 msgid "Could not create GCT file"
 msgstr ""
 
@@ -532,6 +547,9 @@ msgid "Could not open the WiiTDB.xml file."
 msgstr ""
 
 msgid "Could not open wiitdb.xml."
+msgstr ""
+
+msgid "Could not resolve NAS host."
 msgstr ""
 
 msgid "Could not save."
@@ -878,6 +896,9 @@ msgid "EmuNAND WAD Manager"
 msgstr ""
 
 msgid "Emulated NAND"
+msgstr ""
+
+msgid "Enable NAS before testing the connection."
 msgstr ""
 
 msgid "Enable SD Card Mode?"
@@ -1517,6 +1538,30 @@ msgstr ""
 msgid "NAND emulation only works on FAT/FAT32 partitions!"
 msgstr ""
 
+msgid "NAS Enabled"
+msgstr ""
+
+msgid "NAS Host"
+msgstr ""
+
+msgid "NAS Password"
+msgstr ""
+
+msgid "NAS Port"
+msgstr ""
+
+msgid "NAS Protocol"
+msgstr ""
+
+msgid "NAS Settings"
+msgstr ""
+
+msgid "NAS Share"
+msgstr ""
+
+msgid "NAS Username"
+msgstr ""
+
 msgid "NMM Mode"
 msgstr ""
 
@@ -1781,7 +1826,13 @@ msgstr ""
 msgid "Playing Music:"
 msgstr ""
 
+msgid "Please enter a NAS host."
+msgstr ""
+
 msgid "Please enter a valid address e.g. wiimmfi.de"
+msgstr ""
+
+msgid "Please enter a valid port (1-65535)."
 msgstr ""
 
 msgid "Please wait"
@@ -1926,6 +1977,9 @@ msgid "SD Path"
 msgstr ""
 
 msgid "SFX Volume"
+msgstr ""
+
+msgid "SMB"
 msgstr ""
 
 msgid "Save"
@@ -2109,6 +2163,9 @@ msgid "TChinese"
 msgstr ""
 
 msgid "TXT Cheat Codes Path"
+msgstr ""
+
+msgid "Test Connection"
 msgstr ""
 
 msgid "The Force Widescreen setting requires DIOS MIOS v2.1 or more. This setting will be ignored."

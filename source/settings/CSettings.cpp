@@ -34,6 +34,7 @@
 #include "themes/CTheme.h"
 #include "FileOperations/fileops.h"
 #include "utils/encrypt.h"
+#include "utils/tools.h"
 #include "version.h"
 
 #define VALID_CONFIG_REV	1031
@@ -91,6 +92,10 @@ void CSettings::SetDefault()
 	ProxyUsername[0] = 0;
 	ProxyPassword[0] = 0;
 	ProxyAddress[0] = 0;
+	NasHost[0] = 0;
+	NasShare[0] = 0;
+	NasUsername[0] = 0;
+	NasPassword[0] = 0;
 	theme[0] = 0;
 	language_path[0] = 0;
 	ogg_path[0] = 0;
@@ -249,6 +254,10 @@ void CSettings::SetDefault()
 	PrivateServer = OFF;
 	ProxyUseSystem = ON;
 	ProxyPort = 0;
+	NasEnabled = OFF;
+	NasProtocol = NAS_PROTO_SMB;
+	NasPort = 445;
+	NasConnected = OFF;
 }
 
 bool CSettings::Load()
@@ -547,6 +556,13 @@ bool CSettings::Save()
 	fprintf(file, "ProxyPassword = %s\n", ProxyPassword);
 	fprintf(file, "ProxyAddress = %s\n", ProxyAddress);
 	fprintf(file, "ProxyPort = %d\n", ProxyPort);
+	fprintf(file, "NasEnabled = %d\n", NasEnabled);
+	fprintf(file, "NasProtocol = %d\n", NasProtocol);
+	fprintf(file, "NasHost = %s\n", NasHost);
+	fprintf(file, "NasShare = %s\n", NasShare);
+	fprintf(file, "NasUsername = %s\n", NasUsername);
+	fprintf(file, "NasPassword = %s\n", NasPassword);
+	fprintf(file, "NasPort = %d\n", NasPort);
 	fclose(file);
 
 	return true;
@@ -1481,6 +1497,41 @@ bool CSettings::SetSetting(char *name, char *value)
 	else if(strcmp(name, "ProxyPort") == 0)
 	{
 		ProxyPort = atoi(value);
+		return true;
+	}
+	else if (strcmp(name, "NasEnabled") == 0)
+	{
+		NasEnabled = atoi(value);
+		return true;
+	}
+	else if (strcmp(name, "NasProtocol") == 0)
+	{
+		NasProtocol = LIMIT(atoi(value), 0, NAS_PROTO_MAX - 1);
+		return true;
+	}
+	else if (strcmp(name, "NasHost") == 0)
+	{
+		strlcpy(NasHost, value, sizeof(NasHost));
+		return true;
+	}
+	else if (strcmp(name, "NasShare") == 0)
+	{
+		strlcpy(NasShare, value, sizeof(NasShare));
+		return true;
+	}
+	else if (strcmp(name, "NasUsername") == 0)
+	{
+		strlcpy(NasUsername, value, sizeof(NasUsername));
+		return true;
+	}
+	else if (strcmp(name, "NasPassword") == 0)
+	{
+		strlcpy(NasPassword, value, sizeof(NasPassword));
+		return true;
+	}
+	else if (strcmp(name, "NasPort") == 0)
+	{
+		NasPort = LIMIT(atoi(value), 1, 65535);
 		return true;
 	}
 	else if (strcmp(name, "CustomAddress") == 0)

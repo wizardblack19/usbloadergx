@@ -105,6 +105,13 @@ class CSettings
 		char ProxyAddress[256];
 		u16 ProxyPort;
 		short ProxyUseSystem;
+		char NasHost[256];
+		char NasShare[256];
+		char NasUsername[64];
+		char NasPassword[64];
+		u16 NasPort;
+		short NasProtocol;
+		short NasEnabled;
 		short videomode;
 		short language;
 		short ocarina;
@@ -258,6 +265,7 @@ class CSettings
 		bool FirstTimeRun;
 		bool skipSaving;
 		short SDMode;
+		short NasConnected;
 	protected:
 		bool ValidVersion(FILE * file);
 		bool ValidateURL(char *value, int type = 0);
