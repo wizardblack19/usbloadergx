@@ -89,6 +89,7 @@ class GameBrowseMenu : public GuiWindow
 		GuiImageData * imgLoaderMode;
 		GuiImageData * homebrewImgData;
 		GuiImageData * homebrewImgDataOver;
+		GuiImageData * nasImgData;
 		GuiImageData * gameCover;
 
 		GuiTrigger * trigA;
@@ -139,6 +140,7 @@ class GameBrowseMenu : public GuiWindow
 		GuiImage * loaderModeBtnImgOver;
 		GuiImage * homebrewImg;
 		GuiImage * homebrewImgOver;
+		GuiImage * nasImg;
 		GuiImage * gameCoverImg;
 
 		GuiText * usedSpaceTxt;
@@ -169,6 +171,7 @@ class GameBrowseMenu : public GuiWindow
 		GuiButton * categBtn;
 		GuiButton * loaderModeBtn;
 		GuiButton * homebrewBtn;
+		GuiButton * nasBtn;
 		GuiButton * listCoverBtn;
 		GuiButton * DownloadBtn;
 
@@ -190,6 +193,7 @@ class GameBrowseMenu : public GuiWindow
 		GuiTooltip * categBtnTT;
 		GuiTooltip * loaderModeBtnTT;
 		GuiTooltip * homebrewBtnTT;
+		GuiTooltip * nasBtnTT;
 		GuiTooltip * listCoverBtnTT;
 };
 

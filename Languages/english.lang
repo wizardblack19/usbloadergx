@@ -464,6 +464,9 @@ msgstr ""
 msgid "Connected to NAS host."
 msgstr ""
 
+msgid "Connecting to NAS..."
+msgstr ""
+
 msgid "Connection to NAS timed out."
 msgstr ""
 
@@ -498,6 +501,9 @@ msgid "Control Level"
 msgstr ""
 
 msgid "Copy"
+msgstr ""
+
+msgid "Copy from NAS will be available in a later update."
 msgstr ""
 
 msgid "Copying Canceled"
@@ -538,6 +544,15 @@ msgid "Could not initialize DIP module!"
 msgstr ""
 
 msgid "Could not initialize network. Timed out!"
+msgstr ""
+
+msgid "Could not list NAS directory."
+msgstr ""
+
+msgid "Could not list NAS games."
+msgstr ""
+
+msgid "Could not open SMB session. Check host, share and credentials."
 msgstr ""
 
 msgid "Could not open disc"
@@ -901,6 +916,9 @@ msgstr ""
 msgid "Enable NAS before testing the connection."
 msgstr ""
 
+msgid "Enable NAS in Global Settings > NAS Settings first."
+msgstr ""
+
 msgid "Enable SD Card Mode?"
 msgstr ""
 
@@ -1077,6 +1095,9 @@ msgid "Format"
 msgstr ""
 
 msgid "Formatting, please wait..."
+msgstr ""
+
+msgid "Found"
 msgstr ""
 
 msgid "Found missing images"
@@ -1544,6 +1565,9 @@ msgstr ""
 msgid "NAS Enabled"
 msgstr ""
 
+msgid "NAS Games"
+msgstr ""
+
 msgid "NAS Host"
 msgstr ""
 
@@ -1563,6 +1587,9 @@ msgid "NAS Share"
 msgstr ""
 
 msgid "NAS Username"
+msgstr ""
+
+msgid "NAS is disabled."
 msgstr ""
 
 msgid "NMM Mode"
@@ -1644,6 +1671,9 @@ msgid "No favorites selected."
 msgstr ""
 
 msgid "No files missing!"
+msgstr ""
+
+msgid "No games found in the NAS directory."
 msgstr ""
 
 msgid "No games found on the disc"
@@ -1829,7 +1859,13 @@ msgstr ""
 msgid "Playing Music:"
 msgstr ""
 
+msgid "Please configure NAS host and share first."
+msgstr ""
+
 msgid "Please enter a NAS host."
+msgstr ""
+
+msgid "Please enter a NAS share."
 msgstr ""
 
 msgid "Please enter a valid address e.g. wiimmfi.de"
