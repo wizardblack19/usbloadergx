@@ -1538,6 +1538,9 @@ msgstr ""
 msgid "NAND emulation only works on FAT/FAT32 partitions!"
 msgstr ""
 
+msgid "NAS Directory"
+msgstr ""
+
 msgid "NAS Enabled"
 msgstr ""
 
@@ -1944,6 +1947,9 @@ msgid "Return to Wii Menu"
 msgstr ""
 
 msgid "Right"
+msgstr ""
+
+msgid "Root"
 msgstr ""
 
 msgid "Rotating Disc"

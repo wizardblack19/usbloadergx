@@ -107,6 +107,7 @@ class CSettings
 		short ProxyUseSystem;
 		char NasHost[256];
 		char NasShare[256];
+		char NasDirectory[256];
 		char NasUsername[64];
 		char NasPassword[64];
 		u16 NasPort;

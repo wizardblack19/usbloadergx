@@ -94,6 +94,7 @@ void CSettings::SetDefault()
 	ProxyAddress[0] = 0;
 	NasHost[0] = 0;
 	NasShare[0] = 0;
+	NasDirectory[0] = 0;
 	NasUsername[0] = 0;
 	NasPassword[0] = 0;
 	theme[0] = 0;
@@ -560,6 +561,7 @@ bool CSettings::Save()
 	fprintf(file, "NasProtocol = %d\n", NasProtocol);
 	fprintf(file, "NasHost = %s\n", NasHost);
 	fprintf(file, "NasShare = %s\n", NasShare);
+	fprintf(file, "NasDirectory = %s\n", NasDirectory);
 	fprintf(file, "NasUsername = %s\n", NasUsername);
 	fprintf(file, "NasPassword = %s\n", NasPassword);
 	fprintf(file, "NasPort = %d\n", NasPort);
@@ -1517,6 +1519,11 @@ bool CSettings::SetSetting(char *name, char *value)
 	else if (strcmp(name, "NasShare") == 0)
 	{
 		strlcpy(NasShare, value, sizeof(NasShare));
+		return true;
+	}
+	else if (strcmp(name, "NasDirectory") == 0)
+	{
+		strlcpy(NasDirectory, value, sizeof(NasDirectory));
 		return true;
 	}
 	else if (strcmp(name, "NasUsername") == 0)

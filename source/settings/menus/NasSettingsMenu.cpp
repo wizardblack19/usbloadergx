@@ -40,6 +40,7 @@ void NasSettingsMenu::SetOptionNames()
 	Options->SetName(Idx++, "%s", tr("NAS Protocol"));
 	Options->SetName(Idx++, "%s", tr("NAS Host"));
 	Options->SetName(Idx++, "%s", tr("NAS Share"));
+	Options->SetName(Idx++, "%s", tr("NAS Directory"));
 	Options->SetName(Idx++, "%s", tr("NAS Username"));
 	Options->SetName(Idx++, "%s", tr("NAS Password"));
 	Options->SetName(Idx++, "%s", tr("NAS Port"));
@@ -65,6 +66,11 @@ void NasSettingsMenu::SetOptionValues()
 		Options->SetValue(Idx++, "%s", Settings.NasShare);
 	else
 		Options->SetValue(Idx++, tr("Not set"));
+
+	if (Settings.NasDirectory[0] != 0)
+		Options->SetValue(Idx++, "%s", Settings.NasDirectory);
+	else
+		Options->SetValue(Idx++, tr("Root"));
 
 	if (Settings.NasUsername[0] != 0)
 		Options->SetValue(Idx++, "%s", Settings.NasUsername);
@@ -128,6 +134,30 @@ int NasSettingsMenu::GetMenuInternal()
 		if (OnScreenKeyboard(entered, sizeof(entered), 0))
 		{
 			snprintf(Settings.NasShare, sizeof(Settings.NasShare), "%s", entered);
+			Settings.NasConnected = OFF;
+		}
+	}
+
+	//! NAS Directory (path inside the share; empty = share root)
+	else if (ret == ++Idx)
+	{
+		char entered[sizeof(Settings.NasDirectory)];
+		snprintf(entered, sizeof(entered), "%s", Settings.NasDirectory);
+		if (OnScreenKeyboard(entered, sizeof(entered), 0))
+		{
+			// Normalize separators and trim trailing slash (except keep empty = root)
+			for (char *p = entered; *p; ++p)
+			{
+				if (*p == '\\')
+					*p = '/';
+			}
+			size_t len = strlen(entered);
+			while (len > 0 && entered[len - 1] == '/')
+				entered[--len] = 0;
+			while (entered[0] == '/')
+				memmove(entered, entered + 1, strlen(entered));
+
+			snprintf(Settings.NasDirectory, sizeof(Settings.NasDirectory), "%s", entered);
 			Settings.NasConnected = OFF;
 		}
 	}
